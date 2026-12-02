@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>శుభలేఖ తయారీ | వివాహ ఆహ్వాన పత్రిక</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================= page (editor) ================= */
+*{box-sizing:border-box}
+body{margin:0;background:#fff6e6;color:#3b0a14;font-family:'Noto Sans Telugu','Hind Guntur',sans-serif;font-size:15px;line-height:1.6}
+header{background:linear-gradient(135deg,#5a0d20,#9b1230);color:#ffe9a8;padding:20px 16px;text-align:center;border-bottom:4px solid #d9a937}
+header h1{margin:0;font-size:1.6rem;font-weight:700}
+header p{margin:4px 0 0;color:#ffd9a0;font-size:.95rem}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:20px;max-width:1240px;margin:auto;padding:16px}
+.panel{background:#fff;border:1px solid #ecd9a8;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(122,15,38,.08)}
+.panel h2{margin:0 0 12px;font-size:1.05rem;color:#9b1230;display:flex;align-items:center;gap:8px}
+.panel h2 i{font-style:normal;background:#9b1230;color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.grid{display:grid;gap:10px}
+.g-th{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.g-tp{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.g-ft{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.chip{cursor:pointer;border:2px solid #ecd9a8;background:#fffdf7;border-radius:12px;padding:10px 8px;text-align:center;font:inherit;color:inherit;transition:.2s}
+.chip:hover{border-color:#d9a937;transform:translateY(-2px)}
+.chip.on{border-color:#9b1230;background:#fff1d6;box-shadow:0 0 0 3px rgba(155,18,48,.15)}
+.th .sw{height:16px;border-radius:8px;margin-bottom:8px;border:1px solid rgba(0,0,0,.1)}
+.th b{display:block;font-size:1.25rem;line-height:1.5}
+.th small,.tp small,.ft small{display:block;color:#6a3f2f;font-size:.78rem}
+.tp .ic{font-size:1.7rem;line-height:1.2}
+.tp b{display:block;font-size:1rem}
+.ft b{display:block;font-size:1.15rem;line-height:1.6;font-weight:400}
+label{display:block;font-weight:600;font-size:.88rem;margin:10px 0 3px;color:#5a2a1c}
+input[type=text],input[type=date],input[type=time],textarea{width:100%;padding:10px 12px;border:1.5px solid #e4cf9b;border-radius:10px;font:inherit;background:#fffefb;color:#3b0a14}
+input:focus,textarea:focus{outline:none;border-color:#9b1230}
+textarea{min-height:92px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:500;margin:10px 0 0}
+.chk input{width:18px;height:18px}
+.hint{font-size:.8rem;color:#7a5a4a;margin:4px 0 0}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font:700 .95rem 'Noto Sans Telugu',sans-serif;background:linear-gradient(135deg,#9a6a10,#f3d06a 45%,#b4801a);color:#4a0a18;box-shadow:0 6px 16px rgba(150,100,20,.3)}
+.btn:hover{filter:brightness(1.05)}
+.btn.red{background:linear-gradient(135deg,#7a0f26,#b3202f);color:#ffe9a8}
+.btn.ghost{background:#fffdf7;border:1.5px solid #d9a937;color:#9b1230;box-shadow:none}
+.btn:disabled{opacity:.55;cursor:wait}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;justify-content:center}
+.preview{position:sticky;top:10px;align-self:start}
+.pane{background:#fff;border:1px solid #ecd9a8;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 18px rgba(122,15,38,.08)}
+.pv{overflow:hidden;border-radius:6px;box-shadow:0 14px 40px rgba(60,10,20,.35)}
+.note{font-size:.82rem;color:#6a3f2f;text-align:center;margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#9b1230;color:#fff;padding:10px 22px;border-radius:30px;font-weight:600;z-index:50;display:none}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.preview{order:-1;position:static}}
+
+/* ================= the card (designed at 540 x 960, exported at 1080 x 1920) ================= */
+.stage{width:540px;height:960px;transform-origin:0 0}
+.card{--k:1;position:relative;width:540px;height:960px;overflow:hidden;text-align:center;color:var(--ink);
+  background:linear-gradient(180deg,var(--paper) 55%,var(--tint));font-family:var(--font),'Noto Serif Telugu',serif}
+.card *{letter-spacing:0}
+.card::before,.card::after{content:"";position:absolute;pointer-events:none}
+.inner{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(8px*var(--k));padding:56px 48px}
+.inner>*{margin:0;max-width:100%}
+.gan{width:calc(70px*var(--k));height:calc(70px*var(--k));display:flex;align-items:center;justify-content:center;flex:none}
+.gan img{max-width:100%;max-height:100%;object-fit:contain;display:none}
+.om{width:100%;height:100%;border-radius:50%;border:2px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:calc(30px*var(--k));line-height:1}
+.shl{font-size:calc(16px*var(--k));line-height:1.6;color:var(--gold)}
+.head{font-size:calc(54px*var(--k));line-height:1.45;color:var(--accent);font-weight:var(--bw)}
+.lp{font-size:calc(21px*var(--k));line-height:1.6;color:var(--ink);font-weight:var(--bw)}
+.ph{width:calc(130px*var(--k));height:calc(160px*var(--k));border-radius:50%;overflow:hidden;border:3px solid var(--gold);display:none;flex:none}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.inv{font-size:calc(15px*var(--k));line-height:1.8}
+.names{display:flex;flex-direction:column;align-items:center;gap:calc(2px*var(--k))}
+.nm{font-size:calc(31px*var(--k));line-height:1.5;color:var(--accent);font-weight:var(--bw)}
+.par{font-size:calc(14px*var(--k));line-height:1.6}
+.and{font-size:calc(20px*var(--k));line-height:1.6;color:var(--gold)}
+.rule{width:60%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);flex:none;margin:calc(2px*var(--k)) 0}
+.det{display:flex;flex-direction:column;gap:calc(8px*var(--k));width:100%}
+.row small{display:block;font-size:calc(12px*var(--k));line-height:1.5;color:var(--gold);font-weight:var(--bw)}
+.row b{display:block;font-size:calc(21px*var(--k));line-height:1.5;font-weight:var(--bw)}
+.row em{display:block;font-style:normal;font-size:calc(14px*var(--k));line-height:1.6}
+.foot{display:flex;flex-direction:column;align-items:center;gap:calc(1px*var(--k))}
+.foot div{font-size:calc(15px*var(--k));line-height:1.6}
+.foot b{font-size:calc(20px*var(--k));line-height:1.5;color:var(--accent);font-weight:var(--bw)}
+.cn{display:none;position:absolute;width:16px;height:16px;background:var(--gold);transform:rotate(45deg)}
+.cn.tl{left:6px;top:6px}.cn.tr{right:6px;top:6px}.cn.bl{left:6px;bottom:6px}.cn.br{right:6px;bottom:6px}
+
+/* template 1: classic double gold border */
+.tpl-classic .inner{padding:62px 52px}
+.tpl-classic::before{inset:14px;border:3px solid var(--gold)}
+.tpl-classic::after{inset:24px;border:1px solid var(--gold);opacity:.7}
+.tpl-classic .cn{display:block}
+/* template 2: toranam (mango leaves + marigolds) and temple */
+.tpl-toran .inner{padding:128px 44px 170px}
+.tpl-toran::before{left:0;right:0;top:0;height:105px;background:var(--toran) 0 0/56px 105px repeat-x}
+.tpl-toran::after{left:0;right:0;bottom:0;height:150px;background:var(--temple) 50% 100%/auto 100% repeat-x}
+/* template 3: rangoli mandala */
+.tpl-mandala .inner{padding:68px 54px}
+.tpl-mandala::before{left:0;right:0;top:0;bottom:0;background:var(--mandala) 50% 50%/620px auto no-repeat}
+.tpl-mandala::after{inset:14px;border:3px solid var(--gold);border-radius:30px}
+/* template 4: palm leaf (talapatram) */
+.tpl-palm{background:linear-gradient(90deg,#d6b97c,#ead5a1 10%,#f2e1b6 50%,#ead5a1 90%,#d6b97c);box-shadow:inset 0 0 80px rgba(110,70,15,.5)}
+.tpl-palm .inner{padding:80px 84px}
+.tpl-palm::before{left:0;right:0;top:0;bottom:0;background:radial-gradient(circle at 5.5% 50%,#4a3012 0 6px,#a8844a 7px 10px,transparent 11px),radial-gradient(circle at 94.5% 50%,#4a3012 0 6px,#a8844a 7px 10px,transparent 11px)}
+.tpl-palm::after{left:34px;right:34px;top:34px;bottom:34px;border-top:2px solid rgba(110,70,15,.55);border-bottom:2px solid rgba(110,70,15,.55)}
+
+@media print{
+  body *{visibility:hidden}
+  #stage,#stage *{visibility:visible}
+  #pv{position:fixed;left:0;top:0;width:540px!important;height:960px!important;box-shadow:none;overflow:visible}
+  #stage{transform:none!important}
+  @page{size:540px 960px;margin:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>❁ శుభలేఖ తయారీ ❁</h1>
+  <p>థీమ్, టెంప్లేట్, ఫాంట్ ఎంచుకుని మీ వివాహ ఆహ్వాన పత్రికను తెలుగులో తయారు చేసుకోండి</p>
+</header>
+
+<div class="wrap">
+  <div class="editor">
+    <div class="panel">
+      <h2><i>1</i> థీమ్ ఎంచుకోండి</h2>
+      <div class="grid g-th" id="themes"></div>
+    </div>
+    <div class="panel">
+      <h2><i>2</i> టెంప్లేట్ ఎంచుకోండి</h2>
+      <div class="grid g-tp" id="tpls"></div>
+    </div>
+    <div class="panel">
+      <h2><i>3</i> ఫాంట్ ఎంచుకోండి</h2>
+      <p class="hint" style="margin:0 0 10px">ఫాంట్ ఎంచుకోకపోతే, థీమ్‌కు సరిపోయే ఫాంట్ వాడబడుతుంది.</p>
+      <div class="grid g-ft" id="fonts"></div>
+      <label for="scale">అక్షరాల పరిమాణం: <span id="scaleV">100</span>%</label>
+      <input type="range" id="scale" min="70" max="115" step="1" value="100" style="width:100%">
+    </div>
+    <div class="panel">
+      <h2><i>4</i> వివరాలు నింపండి</h2>
+      <p class="hint" style="margin:0 0 6px">తెలుగులో టైప్ చేయండి (మొబైల్‌లో Gboard తెలుగు కీబోర్డ్ వాడండి).</p>
+      <label for="title">శీర్షిక</label><input type="text" id="title">
+      <label for="invite">ఆహ్వాన వాక్యం</label><textarea id="invite"></textarea>
+      <div class="two">
+        <div><label for="bride">వధువు పేరు</label><input type="text" id="bride"></div>
+        <div><label for="groom">వరుడు పేరు</label><input type="text" id="groom"></div>
+        <div><label for="brideP">వధువు తల్లిదండ్రులు (ఐచ్ఛికం)</label><input type="text" id="brideP" placeholder="శ్రీ ... & శ్రీమతి ..."></div>
+        <div><label for="groomP">వరుడు తల్లిదండ్రులు (ఐచ్ఛికం)</label><input type="text" id="groomP" placeholder="శ్రీ ... & శ్రీమతి ..."></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="prefix"> పేర్ల ముందు "చి.ల.సౌ." / "చి." చేర్చండి</label>
+      <div class="two">
+        <div><label for="date">వివాహ తేదీ</label><input type="date" id="date"></div>
+        <div><label for="time">ముహూర్త సమయం (ఐచ్ఛికం)</label><input type="time" id="time"></div>
+      </div>
+      <label for="panchang">తిథి / పంచాంగ వివరాలు (ఐచ్ఛికం)</label><input type="text" id="panchang" placeholder="ఉదా: మార్గశిర శుద్ధ ...">
+      <label for="venue">వివాహ వేదిక</label><input type="text" id="venue">
+      <label for="address">చిరునామా</label><input type="text" id="address">
+      <label for="family">కుటుంబాల పేర్లు</label><input type="text" id="family">
+      <label for="phone">ఫోన్ నంబర్ (ఐచ్ఛికం)</label><input type="text" id="phone" inputmode="tel">
+      <label class="chk"><input type="checkbox" id="digits"> తెలుగు అంకెలు వాడండి (౧౩, ౨౦౨౬)</label>
+    </div>
+    <div class="panel">
+      <h2><i>5</i> చిత్రాలు (ఐచ్ఛికం)</h2>
+      <label for="upG">గణేశ చిత్రం</label><input type="file" id="upG" accept="image/*">
+      <p class="hint">ఇవ్వకపోతే <b>images/Ganesh.png</b> ఉంటే అది, లేకపోతే "ఓం" గుర్తు చూపబడుతుంది.</p>
+      <label for="upP">వధూవరుల ఫోటో</label><input type="file" id="upP" accept="image/*">
+      <div class="acts" style="justify-content:flex-start"><button class="btn ghost" id="clrImg" type="button">చిత్రాలు తొలగించు</button></div>
+    </div>
+  </div>
+
+  <div class="preview">
+    <div class="pane" id="pane">
+      <div class="pv" id="pv">
+        <div class="stage" id="stage">
+          <div class="card tpl-toran" id="card">
+            <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+            <div class="inner" id="inner">
+              <div class="gan" id="gan"><img id="gimg" alt=""><span class="om" id="om">ఓం</span></div>
+              <div class="shl" id="shl"></div>
+              <div class="head" id="head"></div>
+              <div class="lp" id="lp"></div>
+              <div class="ph" id="ph"><img id="pimg" alt=""></div>
+              <p class="inv" id="inv"></p>
+              <div class="names">
+                <div class="nm" id="bn"></div><div class="par" id="bp"></div>
+                <div class="and" id="and">వివాహం</div>
+                <div class="nm" id="gn"></div><div class="par" id="gp"></div>
+              </div>
+              <div class="rule"></div>
+              <div class="det" id="det">
+                <div class="row" id="r1"><small>వివాహ తేదీ</small><b id="dv"></b><em id="pg"></em></div>
+                <div class="row" id="r2"><small>ముహూర్తం</small><b id="tv"></b></div>
+                <div class="row" id="r3"><small>వివాహ వేదిక</small><b id="vv"></b><em id="av"></em></div>
+              </div>
+              <div class="foot" id="foot"><div>ఇట్లు,</div><b id="fam"></b><div id="wait">మీ రాకకై ఎదురు చూస్తూ…</div><div id="ph2"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn" id="dl" type="button">⬇ PNG డౌన్‌లోడ్</button>
+        <button class="btn red" id="sh" type="button">↗ షేర్ చేయండి</button>
+        <button class="btn ghost" id="pr" type="button">🖨 ప్రింట్ / PDF</button>
+        <button class="btn ghost" id="rnd" type="button">🎲 యాదృచ్ఛికం</button>
+        <button class="btn ghost" id="rst" type="button">↺ రీసెట్</button>
+      </div>
+      <p class="note">పత్రిక పరిమాణం 1080 × 1920 (WhatsApp స్టేటస్‌కు సరిపోతుంది).</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* ---------- data ---------- */
+var THEMES = [
+  { id: 'srirastu',   head: 'శ్రీరస్తు',      nm: 'రాజ మెరూన్',    paper: '#fff8ea', tint: '#fbe6c0', ink: '#4a0d1c', accent: '#9b1230', gold: '#b8801a', band: '#5a0d20', font: 'Ramabhadra', shl: '|| శ్రీ గణేశాయ నమః ||' },
+  { id: 'shubhamastu',head: 'శుభమస్తు',      nm: 'పసుపు కుంకుమ',  paper: '#fffbe6', tint: '#ffe9a8', ink: '#5a1a05', accent: '#c2410c', gold: '#b7791f', band: '#7c2d12', font: 'Mandali', shl: '|| శ్రీ లక్ష్మీ నారాయణాభ్యాం నమః ||' },
+  { id: 'avighna',    head: 'అవిఘ్నమస్తు',   nm: 'మామిడి తోరణం',  paper: '#f8f6e4', tint: '#dfe9c3', ink: '#14301c', accent: '#8a1538', gold: '#a8761a', band: '#1e4d2b', font: 'Gurajada', shl: '|| వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ ||' },
+  { id: 'kalyana',    head: 'కళ్యాణమస్తు',   nm: 'గులాబీ రాగం',   paper: '#fff5f7', tint: '#fcd5df', ink: '#4a0f26', accent: '#be185d', gold: '#b8860b', band: '#831843', font: 'Suranna', shl: '|| శ్రీ సీతా రామాభ్యాం నమః ||' },
+  { id: 'mangala',    head: 'మంగళమస్తు',     nm: 'నీలమేఘం',       paper: '#f4f7fd', tint: '#d3def5', ink: '#10234a', accent: '#1d4ed8', gold: '#b8860b', band: '#172a5c', font: 'Dhurjati', shl: '|| శ్రీ వేంకటేశ్వరాయ నమః ||' },
+  { id: 'sumangali',  head: 'సుమంగళీ భవ',    nm: 'కాంజీవరం',      paper: '#fbf5ff', tint: '#ecd5fb', ink: '#32104a', accent: '#7e22ce', gold: '#b8860b', band: '#4c1d95', font: 'Peddana', shl: '|| శ్రీ పార్వతీ పరమేశ్వరాభ్యాం నమః ||' },
+  { id: 'shubham',    head: 'శుభం భూయాత్',   nm: 'కుంకుమ భరిణ',   paper: '#fff3ea', tint: '#ffd9bd', ink: '#4a0d0d', accent: '#b91c1c', gold: '#b45309', band: '#7f1d1d', font: 'Ramaraja', shl: '|| శ్రీ అన్నపూర్ణా దేవ్యై నమః ||' },
+  { id: 'ayushman',   head: 'ఆయుష్మాన్ భవ',  nm: 'దీప కాంతి',     paper: '#3a0a14', tint: '#5e0d22', ink: '#fff1d0', accent: '#ffd36b', gold: '#f1d57a', band: '#1a0307', font: 'Timmana', shl: '|| శ్రీ మహాలక్ష్మ్యై నమః ||' }
+];
+var TPLS = [
+  { id: 'classic', ic: '🪔', nm: 'సంప్రదాయ', en: 'Classic' },
+  { id: 'toran',   ic: '🌿', nm: 'తోరణం',    en: 'Toranam + Temple' },
+  { id: 'mandala', ic: '❁',  nm: 'మండలం',    en: 'Rangoli' },
+  { id: 'palm',    ic: '📜', nm: 'తాళపత్రం',  en: 'Palm leaf' }
+];
+/* [google font name, has bold weight] */
+var FONTS = [
+  ['Ramabhadra'], ['Mandali'], ['Suranna'], ['Gurajada'], ['Dhurjati'], ['Ramaraja'], ['Peddana'], ['Timmana'],
+  ['Tenali Ramakrishna'], ['Lakki Reddy'], ['Mallanna'], ['NTR'], ['Suravaram'], ['Gidugu'], ['Ponnala'],
+  ['Sree Krushnadevaraya'], ['Ravi Prakash'], ['Chathura'], ['Noto Serif Telugu', 1], ['Noto Sans Telugu', 1],
+  ['Hind Guntur', 1], ['Anek Telugu', 1], ['Tiro Telugu'], ['Baloo Tammudu 2', 1], ['Akaya Telivigala']
+];
+var DEFAULTS = {
+  theme: 'srirastu', tpl: 'toran', font: '', scale: 100,
+  title: 'శుభ లగ్న పత్రిక',
+  invite: 'శ్రీమన్నారాయణుని కృపతో, పెద్దల ఆశీర్వాదంతో మా ఇంట జరుగు ఈ వివాహ మహోత్సవానికి మిమ్మల్ని కుటుంబ సమేతంగా ఆహ్వానిస్తున్నాము. వధూవరులను ఆశీర్వదించి మా సంతోషాన్ని రెట్టింపు చేయగలరు.',
+  bride: 'గంగా ఉమా మహేశ్వరి', groom: 'బుర్రా వెంకటేష్', brideP: '', groomP: '', prefix: true,
+  date: '2026-12-13', time: '', panchang: '',
+  venue: 'సూర్య కన్వెన్షన్ హాల్', address: 'లారీ స్టాండ్ దగ్గర, సామర్లకోట, ఆంధ్రప్రదేశ్',
+  family: 'సాఖా & బుర్రా కుటుంబాలు', phone: '', digits: false
+};
+var LS = 'telugu-wedding-card-v1';
+var S = Object.assign({}, DEFAULTS);
+try { Object.assign(S, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
+var photoSrc = '', ganSrc = '';
+var $ = function (id) { return document.getElementById(id); };
+var save = function () { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- Telugu helpers ---------- */
+var TM = ['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
+var TD = ['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];
+var TDIG = '౦౧౨౩౪౫౬౭౮౯';
+function td(v) { return S.digits ? String(v).replace(/\d/g, function (d) { return TDIG[d]; }) : String(v); }
+function fmtDate(v) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) return '';
+  var y = +m[1], mo = +m[2], d = +m[3], wd = new Date(y, mo - 1, d).getDay();
+  return TD[wd] + ', ' + td(d) + ' ' + TM[mo - 1] + ' ' + td(y);
+}
+function fmtTime(v) {
+  var m = /^(\d{2}):(\d{2})$/.exec(v || ''); if (!m) return '';
+  var h = +m[1], part = h < 4 ? 'తెల్లవారుజామున' : h < 12 ? 'ఉదయం' : h < 16 ? 'మధ్యాహ్నం' : h < 20 ? 'సాయంత్రం' : 'రాత్రి';
+  return part + ' ' + td(h % 12 || 12) + ':' + td(m[2]) + ' గంటలకు';
+}
+
+/* ---------- decorations drawn in code (no image files needed) ---------- */
+var memo = {};
+function enc(svg) { return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'; }
+function toranBg() {
+  return memo.t || (memo.t = enc("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='120' viewBox='0 0 64 120'><path d='M0 6H64' stroke='#a9741a' stroke-width='3'/><path d='M32 8C12 32 14 72 32 104C50 72 52 32 32 8Z' fill='#2f7d32'/><path d='M32 12V98' stroke='#1c5a22' stroke-width='1.6'/><path d='M32 8C20 30 20 66 32 96' stroke='#4fa24f' stroke-width='1.2' fill='none'/><circle cx='0' cy='16' r='8' fill='#f59e0b'/><circle cx='0' cy='16' r='3.5' fill='#c2410c'/><circle cx='64' cy='16' r='8' fill='#f59e0b'/><circle cx='64' cy='16' r='3.5' fill='#c2410c'/></svg>"));
+}
+function templeBg(color) {
+  var key = 'tp' + color; if (memo[key]) return memo[key];
+  var p = ["<path d='M0 300V284Q200 262 420 282T800 278T1200 282V300Z' fill='" + color + "'/>"];
+  var cx = 600, y = 292, i, j;
+  for (i = 0; i < 8; i++) {
+    var w = 210 - i * 24, h = i === 0 ? 40 : 22;
+    p.push("<path d='M" + (cx - w / 2) + ' ' + y + 'L' + (cx + w / 2) + ' ' + y + 'L' + (cx + w / 2 - 9) + ' ' + (y - h) + 'L' + (cx - w / 2 + 9) + ' ' + (y - h) + "Z' fill='" + color + "'/>");
+    p.push("<rect x='" + (cx - w / 2 - 3) + "' y='" + (y - 3) + "' width='" + (w + 6) + "' height='4' rx='2' fill='" + color + "'/>");
+    if (i > 0) {
+      var n = Math.max(1, Math.floor(w / 36));
+      for (j = 0; j < n; j++) p.push("<rect x='" + (cx - (n - 1) * 18 + j * 36 - 4) + "' y='" + (y - h + 6) + "' width='8' height='" + (h - 12) + "' rx='3' fill='#ffbf4d' fill-opacity='.85'/>");
+    }
+    y -= h;
+  }
+  p.push("<rect x='" + (cx - 5) + "' y='" + (y - 14) + "' width='10' height='14' fill='" + color + "'/><ellipse cx='" + cx + "' cy='" + (y - 20) + "' rx='9' ry='11' fill='" + color + "'/><rect x='" + (cx - 1.5) + "' y='" + (y - 44) + "' width='3' height='24' fill='" + color + "'/>");
+  p.push("<path d='M" + (cx - 15) + ' 292V262Q' + cx + ' 240 ' + (cx + 15) + " 262V292Z' fill='#ffbf4d' fill-opacity='.9'/>");
+  function palm(x, lean, hgt) {
+    var tx = x + lean, ty = 292 - hgt;
+    p.push("<path d='M" + x + ' 292Q' + (x + lean * 0.2) + ' ' + (292 - hgt / 2) + ' ' + tx + ' ' + ty + "' stroke='" + color + "' stroke-width='8' fill='none' stroke-linecap='round'/>");
+    [190, 215, 240, 265, 290, 315, 340].forEach(function (a) {
+      var r = a * Math.PI / 180, ex = tx + Math.cos(r) * 62, ey = ty + Math.sin(r) * 40 + 16, qx = tx + Math.cos(r) * 32, qy = ty + Math.sin(r) * 32 - 24;
+      p.push("<path d='M" + tx.toFixed(0) + ' ' + ty.toFixed(0) + 'Q' + qx.toFixed(0) + ' ' + qy.toFixed(0) + ' ' + ex.toFixed(0) + ' ' + ey.toFixed(0) + "' stroke='" + color + "' stroke-width='5' fill='none' stroke-linecap='round'/>");
+    });
+    p.push("<circle cx='" + (tx - 5) + "' cy='" + (ty + 7) + "' r='5' fill='" + color + "'/><circle cx='" + (tx + 6) + "' cy='" + (ty + 8) + "' r='5' fill='" + color + "'/>");
+  }
+  [[120, 18, 190], [205, -14, 150], [300, 10, 120], [900, -10, 125], [995, 16, 175], [1085, -14, 140], [1165, 10, 190]].forEach(function (a) { palm(a[0], a[1], a[2]); });
+  return (memo[key] = enc("<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='300' viewBox='0 0 1200 300'>" + p.join('') + '</svg>'));
+}
+function mandalaBg(c1, c2) {
+  var key = 'm' + c1 + c2; if (memo[key]) return memo[key];
+  var p = [], k;
+  [[285, c1, 2], [268, c2, 1.2], [230, c1, 1.5], [150, c2, 1.2], [86, c1, 1.5], [40, c2, 1.2]].forEach(function (a) {
+    p.push("<circle cx='300' cy='300' r='" + a[0] + "' fill='none' stroke='" + a[1] + "' stroke-width='" + a[2] + "' stroke-opacity='.45'/>");
+  });
+  function pet(n, r, rx, ry, c) {
+    for (var q = 0; q < n; q++) p.push("<ellipse cx='300' cy='" + (300 - r) + "' rx='" + rx + "' ry='" + ry + "' transform='rotate(" + (q * 360 / n).toFixed(1) + " 300 300)' fill='none' stroke='" + c + "' stroke-opacity='.5' stroke-width='1.4'/>");
+  }
+  pet(8, 62, 16, 34, c2); pet(16, 118, 14, 32, c1); pet(24, 190, 12, 34, c2); pet(32, 252, 9, 26, c1);
+  for (k = 0; k < 48; k++) {
+    var a = k * 7.5 * Math.PI / 180;
+    p.push("<circle cx='" + (300 + 276 * Math.cos(a)).toFixed(1) + "' cy='" + (300 + 276 * Math.sin(a)).toFixed(1) + "' r='2.2' fill='" + c1 + "' fill-opacity='.6'/>");
+  }
+  return (memo[key] = enc("<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'>" + p.join('') + '</svg>'));
+}
+
+/* ---------- fonts (each one loads on its own, so one failure never breaks the rest) ---------- */
+var loaded = {};
+function fontOf(name) { for (var i = 0; i < FONTS.length; i++) if (FONTS[i][0] === name) return FONTS[i]; return FONTS[0]; }
+function ensureFont(f) {
+  if (loaded[f[0]]) return;
+  loaded[f[0]] = 1;
+  var l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=' + f[0].replace(/ /g, '+') + (f[1] ? ':wght@400;700' : '') + '&display=swap';
+  document.head.appendChild(l);
+}
+
+/* ---------- build the pickers ---------- */
+function buildPickers() {
+  var th = $('themes'); th.innerHTML = '';
+  THEMES.forEach(function (t) {
+    ensureFont(fontOf(t.font));
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip th'; b.dataset.id = t.id;
+    b.innerHTML = '<div class="sw" style="background:linear-gradient(90deg,' + t.paper + ' 0 25%,' + t.accent + ' 25% 60%,' + t.gold + ' 60% 100%)"></div><b style="font-family:\'' + t.font + '\',serif">' + t.head + '</b><small>' + t.nm + '</small>';
+    b.onclick = function () { S.theme = t.id; save(); render(); };
+    th.appendChild(b);
+  });
+  var tp = $('tpls'); tp.innerHTML = '';
+  TPLS.forEach(function (t) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip tp'; b.dataset.id = t.id;
+    b.innerHTML = '<div class="ic">' + t.ic + '</div><b>' + t.nm + '</b><small>' + t.en + '</small>';
+    b.onclick = function () { S.tpl = t.id; save(); render(); };
+    tp.appendChild(b);
+  });
+  var ft = $('fonts'); ft.innerHTML = '';
+  FONTS.forEach(function (f) {
+    ensureFont(f);
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip ft'; b.dataset.id = f[0];
+    b.innerHTML = '<b style="font-family:\'' + f[0] + '\',serif">శ్రీరస్తు శుభమస్తు</b><small>' + f[0] + '</small>';
+    b.onclick = function () { S.font = f[0]; save(); render(); };
+    ft.appendChild(b);
+  });
+}
+function mark() {
+  var cur = S.font || (THEMES.filter(function (t) { return t.id === S.theme; })[0] || THEMES[0]).font;
+  [].forEach.call(document.querySelectorAll('.th'), function (e) { e.classList.toggle('on', e.dataset.id === S.theme); });
+  [].forEach.call(document.querySelectorAll('.tp'), function (e) { e.classList.toggle('on', e.dataset.id === S.tpl); });
+  [].forEach.call(document.querySelectorAll('.ft'), function (e) { e.classList.toggle('on', e.dataset.id === cur); });
+}
+
+/* ---------- render the card ---------- */
+function put(id, v) { var e = $(id); e.textContent = v || ''; e.style.display = v ? '' : 'none'; }
+function render() {
+  var th = THEMES.filter(function (t) { return t.id === S.theme; })[0] || THEMES[0];
+  var fname = S.font || th.font, fo = fontOf(fname);
+  ensureFont(fo);
+  var pal = th;
+  if (S.tpl === 'palm') pal = Object.assign({}, th, { paper: '#ecd7a6', tint: '#e2c58a', ink: '#3a2108', accent: th.id === 'ayushman' ? '#7a1d12' : th.accent, gold: '#8a5a12', band: '#3a2108' });
+  var c = $('card'), st = c.style;
+  c.className = 'card tpl-' + S.tpl;
+  st.setProperty('--paper', pal.paper); st.setProperty('--tint', pal.tint); st.setProperty('--ink', pal.ink);
+  st.setProperty('--accent', pal.accent); st.setProperty('--gold', pal.gold);
+  st.setProperty('--font', "'" + fname + "'"); st.setProperty('--bw', fo[1] ? 700 : 400);
+  st.setProperty('--toran', toranBg()); st.setProperty('--temple', templeBg(pal.band)); st.setProperty('--mandala', mandalaBg(pal.gold, pal.accent));
+
+  put('shl', th.shl); put('head', th.head); put('lp', S.title); put('inv', S.invite);
+  put('bn', S.bride ? (S.prefix ? 'చి.ల.సౌ. ' : '') + S.bride : '');
+  put('gn', S.groom ? (S.prefix ? 'చి. ' : '') + S.groom : '');
+  put('bp', S.brideP ? S.brideP + ' గార్ల కుమార్తె' : '');
+  put('gp', S.groomP ? S.groomP + ' గార్ల కుమారుడు' : '');
+  $('and').style.display = (S.bride && S.groom) ? '' : 'none';
+  var dv = fmtDate(S.date), tv = fmtTime(S.time);
+  put('dv', dv); put('pg', S.panchang); $('r1').style.display = (dv || S.panchang) ? '' : 'none';
+  put('tv', tv); $('r2').style.display = tv ? '' : 'none';
+  put('vv', S.venue); put('av', S.address); $('r3').style.display = (S.venue || S.address) ? '' : 'none';
+  put('fam', S.family); put('ph2', S.phone ? 'సంప్రదించండి: ' + td(S.phone) : '');
+  $('det').style.display = (dv || tv || S.venue || S.address || S.panchang) ? '' : 'none';
+
+  // pictures
+  var gi = $('gimg'), om = $('om');
+  var gs = ganSrc || 'images/Ganesh.png';
+  if (gi.getAttribute('data-src') !== gs) {
+    gi.setAttribute('data-src', gs);
+    gi.style.display = 'none'; om.style.display = '';
+    gi.onload = function () { gi.style.display = 'block'; om.style.display = 'none'; fit(); };
+    gi.onerror = function () { gi.style.display = 'none'; om.style.display = ''; };
+    gi.src = gs;
+  }
+  $('ph').style.display = photoSrc ? 'block' : 'none';
+  if (photoSrc) $('pimg').src = photoSrc;
+
+  mark(); fit(); scalePv();
+  if (document.fonts && document.fonts.load) document.fonts.load('40px "' + fname + '"', 'శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు').then(fit).catch(function () {});
+}
+
+/* shrink the text a little if the content is longer than the card */
+function fit() {
+  var c = $('card'), inner = $('inner');
+  var k = (S.scale || 100) / 100;
+  c.style.setProperty('--k', k);
+  var cs = getComputedStyle(inner);
+  var avail = inner.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  var kids = [].filter.call(inner.children, function (e) { return e.style.display !== 'none'; });
+  if (!kids.length) return;
+  for (var i = 0; i < 40; i++) {
+    var first = kids[0], last = kids[kids.length - 1];
+    var used = last.offsetTop + last.offsetHeight - first.offsetTop;
+    if (used <= avail || k <= 0.45) break;
+    k = Math.round((k - 0.03) * 100) / 100;
+    c.style.setProperty('--k', k);
+  }
+}
+function scalePv() {
+  var pane = $('pane');
+  var w = Math.min(540, Math.max(240, pane.clientWidth - 26));
+  var s = w / 540;
+  $('stage').style.transform = 'scale(' + s + ')';
+  $('pv').style.width = (540 * s) + 'px';
+  $('pv').style.height = (960 * s) + 'px';
+}
+
+/* ---------- inputs ---------- */
+['title', 'invite', 'bride', 'groom', 'brideP', 'groomP', 'date', 'time', 'panchang', 'venue', 'address', 'family', 'phone'].forEach(function (k) {
+  var e = $(k); e.value = S[k] || '';
+  e.addEventListener('input', function () { S[k] = e.value; save(); render(); });
+});
+['prefix', 'digits'].forEach(function (k) {
+  var e = $(k); e.checked = !!S[k];
+  e.addEventListener('change', function () { S[k] = e.checked; save(); render(); });
+});
+$('scale').value = S.scale; $('scaleV').textContent = S.scale;
+$('scale').addEventListener('input', function (e) { S.scale = +e.target.value; $('scaleV').textContent = S.scale; save(); fit(); });
+function readImg(file, cb) { if (!file) return; var r = new FileReader(); r.onload = function () { cb(r.result); render(); }; r.readAsDataURL(file); }
+$('upG').addEventListener('change', function (e) { readImg(e.target.files[0], function (d) { ganSrc = d; }); });
+$('upP').addEventListener('change', function (e) { readImg(e.target.files[0], function (d) { photoSrc = d; }); });
+$('clrImg').onclick = function () { ganSrc = ''; photoSrc = ''; $('upG').value = ''; $('upP').value = ''; render(); };
+$('rnd').onclick = function () {
+  var r = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  S.theme = r(THEMES).id; S.tpl = r(TPLS).id; S.font = r(FONTS)[0]; save(); render();
+};
+$('rst').onclick = function () {
+  if (!confirm('అన్ని వివరాలు మొదటి స్థితికి రీసెట్ చేయాలా?')) return;
+  S = Object.assign({}, DEFAULTS); save(); location.reload();
+};
+$('pr').onclick = function () { window.print(); };
+
+/* ---------- export ---------- */
+function toast(t, ms) { var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); if (ms) toast.t = setTimeout(function () { e.style.display = 'none'; }, ms); }
+async function makeBlob() {
+  if (typeof html2canvas === 'undefined') throw new Error('html2canvas');
+  try { await document.fonts.ready; } catch (e) {}
+  var canvas = await html2canvas($('card'), {
+    scale: 2, backgroundColor: null, useCORS: true, logging: false,
+    onclone: function (d) {
+      var st = d.getElementById('stage'); if (st) st.style.transform = 'none';
+      var pv = d.getElementById('pv'); if (pv) pv.style.cssText = 'width:540px;height:960px;overflow:visible;box-shadow:none';
+    }
+  });
+  return await new Promise(function (res, rej) { canvas.toBlob(function (b) { b ? res(b) : rej(new Error('blob')); }, 'image/png'); });
+}
+function fail(e) {
+  console.error(e);
+  toast('సమస్య వచ్చింది. ఇంటర్నెట్ ఉందో చూసి, మళ్లీ ప్రయత్నించండి (లేదా ప్రింట్ / PDF వాడండి).', 5000);
+  $('dl').disabled = false; $('sh').disabled = false;
+}
+$('dl').onclick = async function () {
+  $('dl').disabled = true; toast('పత్రిక సిద్ధమవుతోంది…');
+  try {
+    var b = await makeBlob(), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = 'vivaha-ahvanam.png'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    $('dl').disabled = false; toast('డౌన్‌లోడ్ పూర్తయింది ✓', 2500);
+  } catch (e) { fail(e); }
+};
+$('sh').onclick = async function () {
+  $('sh').disabled = true; toast('పత్రిక సిద్ధమవుతోంది…');
+  try {
+    var b = await makeBlob(), f = new File([b], 'vivaha-ahvanam.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'వివాహ ఆహ్వానం' }); toast('షేర్ చేయబడింది ✓', 2000); }
+    else { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'vivaha-ahvanam.png'; a.click(); toast('ఈ బ్రౌజర్‌లో షేర్ లేదు, ఫోటో డౌన్‌లోడ్ అయింది', 3500); }
+    $('sh').disabled = false;
+  } catch (e) { if (e && e.name === 'AbortError') { $('sh').disabled = false; $('toast').style.display = 'none'; } else fail(e); }
+};
+
+window.addEventListener('resize', scalePv);
+buildPickers();
+render();
+if (document.fonts) document.fonts.addEventListener('loadingdone', fit);
+</script>
+</body>
+</html>
